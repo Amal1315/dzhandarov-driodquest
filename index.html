@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DriodQuest</title>
+  <meta name="theme-color" content="#2f5d62">
+  <meta name="apple-mobile-web-app-title" content="DriodQuest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-180.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Russo+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>DriodQuest</h1>
+  <main id="quest" class="tv">
+    <div class="glass">
+      <p class="top"><span>Вопрос</span><span id="number"></span></p>
+      <h2 id="question"></h2>
+      <p id="verdict" role="status"></p>
+      <p id="why"></p>
+      <p id="total"></p>
+    </div>
+    <div class="panel">
+      <button type="button" id="yes">Да</button>
+      <button type="button" id="no">Нет</button>
+      <div class="channel">
+        <span>Канал</span>
+        <button type="button" id="prev" aria-label="Предыдущий вопрос">−</button>
+        <button type="button" id="next" aria-label="Далее">+</button>
+      </div>
+    </div>
+    <button type="button" id="cheat">Обмануть!</button>
+  </main>
+  <!-- Второй экран: можно подсмотреть ответ -->
+  <section id="deceit" class="tv" hidden><div class="glass">
+    <h2>Вы уверены, что хотите это сделать?</h2>
+    <p class="warn">Ответ на этот вопрос не засчитается.</p>
+    <p id="answerText" role="status"></p>
+    <button type="button" id="show">Показать ответ</button>
+    <button type="button" id="back">Вернуться к вопросу</button></div>
+  </section>
+  <footer><span>Приложение сделал Джандаров</span> <button type="button" id="again">Начать заново</button></footer>
+
+  <script src="quiz.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

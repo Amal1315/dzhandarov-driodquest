@@ -1,0 +1,39 @@
+/* Джандаров. Старый телевизор с телетекстом */
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; }   /* листание пальцем не уводит со страницы */
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+:root { --case: #f0b429; --glass: #101c3a; --wall: #2f5d62; }
+body { min-height: 100dvh; display: flex; flex-direction: column; font: 400 17px/1.45 'PT Mono', monospace; color: #fff; background: var(--wall); padding: calc(18px + env(safe-area-inset-top)) 14px env(safe-area-inset-bottom); }
+h1 { font: 400 30px 'Russo One', sans-serif; text-align: center; }
+/* Антенна: две линии над корпусом */
+.tv { position: relative; margin: 74px 0 26px; padding: 16px 16px 18px; border-radius: 34px; background: var(--case); }
+.tv::before { content: ''; position: absolute; left: calc(50% - 60px); bottom: 100%; width: 120px; height: 62px; background: linear-gradient(to top right, transparent calc(50% - 2.5px), var(--case) calc(50% - 2.5px) calc(50% + 2.5px), transparent calc(50% + 2.5px)) left / 50% 100% no-repeat, linear-gradient(to top left, transparent calc(50% - 2.5px), var(--case) calc(50% - 2.5px) calc(50% + 2.5px), transparent calc(50% + 2.5px)) right / 50% 100% no-repeat; }
+.tv::after { content: ''; position: absolute; bottom: -20px; left: 18%; right: 18%; height: 20px; border: solid #6d4d07; border-width: 0 14px; }
+.glass { min-height: max(340px, 46dvh); padding: 20px 18px; border-radius: 26px; background: var(--glass) repeating-linear-gradient(transparent 0 3px, rgb(255 255 255 / .035) 3px 4px); }
+.top { display: flex; justify-content: space-between; color: #6fe3ff; margin-bottom: 18px; }
+h2 { font: 400 21px/1.4 'PT Mono', monospace; color: #fff; }
+#verdict { display: inline-block; margin: 20px 0 8px; padding: 2px 8px; font-size: 20px; color: #101c3a; background: #6be36b; }
+[data-mark=wrong] #verdict { background: #ff7a6b; } [data-mark=deceit] #verdict { background: #ffe14d; }
+#why { color: #ffe14d; }
+#total { margin-top: 14px; color: #6fe3ff; }
+.panel { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; margin-top: 16px; color: #2b1f02; }
+.panel button { border: 0; border-radius: 14px; background: var(--glass); color: #fff; font: 400 22px 'Russo One', sans-serif; height: 62px; }
+.panel button:active { translate: 0 2px; }
+#yes:disabled, #no:disabled { background: #a87e1c; color: #2b1f02; }
+#yes[aria-pressed=true], #no[aria-pressed=true] { background: #fff; color: var(--glass); }
+.channel { display: grid; grid-template-columns: 48px 48px; gap: 4px; text-align: center; }
+.channel span { grid-column: 1 / 3; font-size: 14px; }
+.channel button { height: 40px; border-radius: 10px; }
+#cheat { width: 100%; min-height: 46px; margin-top: 12px; border: 2px dashed #6d4d07; border-radius: 14px; background: none; color: #2b1f02; }
+#cheat:disabled { opacity: .45; }
+#deceit .glass { display: flex; flex-direction: column; gap: 14px; background-color: #3a1030; }
+.warn { color: #ffe14d; }
+#answerText { font-size: 26px; color: #6be36b; }
+#deceit button { min-height: 52px; border: 2px solid #fff; background: none; color: #fff; }
+#deceit #show { margin-top: auto; background: #ffe14d; border-color: #ffe14d; color: #101c3a; }
+footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+footer button { min-height: 44px; border: 0; background: none; text-decoration: underline; }
